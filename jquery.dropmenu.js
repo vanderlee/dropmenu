@@ -28,6 +28,7 @@
         },
 		
 		_handle_mousedown: null,
+		_handle_click: null,
 
         _create: function () {
 			var that = this;
@@ -36,9 +37,10 @@
 
             this.menu		= null;
 
-            this.element.click(function(e) {
+			this._handle_click = function() {
 				that.toggle();
-            });
+			};
+			this.element.on('click', this._handle_click);
 			
 			this._handle_mousedown = function(event) {
 				if (!$(event.target).closest(that.element).is(that.element)
@@ -54,7 +56,12 @@
         },
 		
 		_destroy: function() {
+			this.element.off('click', this._handle_click);
 			$(document).unbind('mousedown', this._handle_mousedown);
+			if (this.menu) {
+				this.menu.stop(true, true).remove();
+				this.menu = null;
+			}
 		},
 
 		_show: function(element, callback) {
