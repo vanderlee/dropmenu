@@ -2,6 +2,21 @@ jQuery.dropmenu
 ===============
 v1.1.1
 
+## Plain JavaScript
+
+Load the usual dropmenu stylesheet and `dropmenu.js`. Call
+`const menu = dropmenu(button, {items: [{label: 'Example'}]})`. The trigger
+toggles the menu automatically. The returned controller also exposes
+`open()`, `close()`, `toggle()`, `option(name, value)`, and `destroy()`.
+
+Standalone positioning uses the viewport. Positive numeric durations use a
+native fade, or a reveal with `showAnim: 'slideDown'`. Load jQuery UI before
+the script to keep the widget, its positioning, and jQuery UI effects.
+Labels and render results can contain trusted HTML.
+
+Existing pages can load `jquery.dropmenu.js` as a regular script tag. Keep
+`dropmenu.js` beside it. Use `dropmenu.js` directly for async or defer loading.
+
 Copyright &copy; 2013-2016 Martijn W. van der Lee (http://martijn.vanderlee.com).
 Licensed under the MIT.
 
