@@ -6,7 +6,7 @@
 		"Martijn van der Lee <martijn@vanderlee.com>"
 	],
 	"description": "Tree dropdown menu with native look and feel, user-defined item rendering and unlimited items and depth.",
-	"main": "jquery.dropmenu.js",
+	"main": "dropmenu.js",
 	"keywords": [
 		"jquery",
 		"dropmenu",
